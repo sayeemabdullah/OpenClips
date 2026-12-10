@@ -57,9 +57,9 @@ def build_moments(events: list[Event], loud: np.ndarray, duration: float) -> lis
     return sorted(moments, key=lambda m: m.score, reverse=True)
 
 
-def clip_filename(stem: str, m: Moment, taken: set[str]) -> str:
+def clip_filename(stem: str, m: Moment, taken: set[str], label: str | None = None) -> str:
     """`<stem>_<mm>m<ss>s_<label>.mp4`, with -2, -3... if that name is already taken."""
-    base = f"{stem}_{int(m.start // 60):02d}m{int(m.start % 60):02d}s_{m.label}"
+    base = f"{stem}_{int(m.start // 60):02d}m{int(m.start % 60):02d}s_{label or m.label}"
     name, n = f"{base}.mp4", 1
     while name in taken:
         n += 1

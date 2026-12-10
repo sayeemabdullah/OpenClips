@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from openclips.cli import main
 from openclips.events import Event
 from openclips.packs.freefire.pack import FreeFirePack
@@ -58,3 +60,9 @@ def test_cut_exports_only_the_given_clips_without_overwriting(synthetic_video, t
 
 def test_cut_unreadable_file_exits_1(tmp_path):
     assert main(["cut", "nope.mp4", "--out", str(tmp_path), "--clip", "1", "2", "kill"]) == 1
+
+
+def test_version_says_alpha(capsys):
+    with pytest.raises(SystemExit):
+        main(["--version"])
+    assert "(alpha)" in capsys.readouterr().out

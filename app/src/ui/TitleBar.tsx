@@ -8,7 +8,10 @@ export default function TitleBar({ title, subtitle, children }: { title: string;
         <span className="titlebar-title">{title}</span>
         {subtitle && <span className="titlebar-sub">{subtitle}</span>}
       </div>
-      <div className="titlebar-actions">{children}</div>
+      <div className="titlebar-actions">
+        <span className="badge" title="Early version: expect rough edges">Alpha</span>
+        {children}
+      </div>
     </header>
   );
 }

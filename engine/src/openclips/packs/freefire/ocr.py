@@ -40,13 +40,27 @@ class OcrReader:
         text = unicodedata.normalize("NFKC", text).strip().translate(_LOOKALIKES)
         return int(text) if text.isdigit() else None
 
-    def read_text(self, img: np.ndarray) -> str:
-        """All text in `img`, left to right, joined with spaces."""
+    def read_lines(self, img: np.ndarray) -> list[str]:
+        """Text lines in `img`, top to bottom; pieces on the same line are joined left to right."""
         big = cv2.resize(img, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
         # Text touching the edge loses its first letter, so give it a margin.
         big = cv2.copyMakeBorder(big, 12, 12, 24, 24, cv2.BORDER_REPLICATE)
         result, _ = self._engine(cv2.cvtColor(big, cv2.COLOR_RGB2BGR))
         if not result:
-            return ""
-        boxes = sorted(result, key=lambda r: min(p[0] for p in r[0]))
-        return " ".join(r[1] for r in boxes)
+            return []
+        pieces = []  # (centre y, left x, height, text)
+        for box, text, _score in result:
+            ys = [p[1] for p in box]
+            pieces.append(((min(ys) + max(ys)) / 2, min(p[0] for p in box), max(ys) - min(ys), text))
+        pieces.sort()
+        lines: list[list[tuple]] = []
+        for piece in pieces:
+            if lines and abs(piece[0] - lines[-1][0][0]) <= piece[2] / 2:
+                lines[-1].append(piece)
+            else:
+                lines.append([piece])
+        return [" ".join(p[3] for p in sorted(line, key=lambda p: p[1])) for line in lines]
+
+    def read_text(self, img: np.ndarray) -> str:
+        """All text in `img` as one string."""
+        return " ".join(self.read_lines(img))

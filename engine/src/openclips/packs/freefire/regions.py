@@ -15,7 +15,7 @@ KILLS = (-130, 2, -102, 24)  # watched player's kills (red box)
 TEAL_PATCH = (-232, 4, -196, 20)
 RED_PATCH = (-182, 4, -172, 20)
 NAME = (-285, 465, -155, 487)  # name in the "Spectating" card
-KILL_MSG = (-880, 393, -420, 422)  # "X Eliminated Y" message
+KILL_MSG = (-900, 375, -380, 480)  # "X Eliminated Y" messages (they stack, so it is tall)
 
 
 def crop(frame: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:

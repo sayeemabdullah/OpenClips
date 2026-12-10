@@ -1,0 +1,10 @@
+{
+  "about": "The owner's review of ComCom Rookie Rumble #1-#4 (2026-12-09). Times are seconds when the players-alive number dropped. good = a clip there was liked, bad = a clip there was rejected.",
+  "videos": {
+    "ro65ofaCyi4": {"good": [691, 699], "bad": []},
+    "gAsmnfydlno": {"good": [102], "bad": [672, 689, 182]},
+    "y8Z3x-4qNiA": {"good": [530, 646], "bad": [428, 317]},
+    "OaHaOdCxDXw": {"good": [561, 495, 676], "bad": [244]}
+  },
+  "min_good_found": 6
+}

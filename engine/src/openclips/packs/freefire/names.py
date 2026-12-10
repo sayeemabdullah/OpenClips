@@ -6,7 +6,8 @@ from difflib import SequenceMatcher
 
 MATCH = 0.6  # similarity at which two names count as the same player
 
-_ELIMINATED = re.compile(r"eliminated", re.IGNORECASE)
+# The verb between killer and victim: "Eliminated", or "Headshot" for a headshot kill.
+_VERB = re.compile(r"eliminated|headshot", re.IGNORECASE)
 
 
 def normalize(name: str) -> str:
@@ -22,8 +23,8 @@ def similar(a: str, b: str) -> float:
 
 
 def parse_kill_message(text: str) -> tuple[str, str] | None:
-    """("killer", "victim") from "<killer> Eliminated <victim> (<weapon>)", else None."""
-    parts = _ELIMINATED.split(text, maxsplit=1)
+    """("killer", "victim") from "<killer> Eliminated|Headshot <victim> (<weapon>)", else None."""
+    parts = _VERB.split(text, maxsplit=1)
     if len(parts) != 2:
         return None
     before, after = parts

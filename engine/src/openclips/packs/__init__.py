@@ -1,3 +1,5 @@
 """Game packs: each turns a video into events."""
 
-PACKS: dict[str, type] = {}
+from openclips.packs.freefire.pack import FreeFirePack
+
+PACKS: dict[str, type] = {"freefire": FreeFirePack}

@@ -27,3 +27,8 @@ def test_kill_message_and_spectating_name_are_read(frame):
     msg = r.read_text(crop(f, KILL_MSG))
     assert "Eliminated" in msg and "siyam" in msg
     assert r.read_text(crop(f, NAME)).strip().casefold() == "www"
+
+
+def test_message_split_into_pieces_reads_as_one_line(frame):
+    lines = OcrReader().read_lines(crop(frame("oncamera_kill_msg"), KILL_MSG))
+    assert any("Headshot" in line and "VSK94" in line and "RUCK" in line for line in lines)

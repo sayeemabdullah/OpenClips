@@ -13,3 +13,7 @@ def test_similar_survives_ocr_noise_and_scripts():
     assert similar("**RUCK*FF**", "RUCKFF") >= MATCH
     assert similar("Www", "サディップ") < MATCH
     assert similar("", "Www") == 0.0
+
+
+def test_headshot_is_a_kill_message():
+    assert parse_kill_message('"RUCK\'FF Headshot MR AUAL SIR (VSK94)') == ('"RUCK\'FF', "MR AUAL SIR")

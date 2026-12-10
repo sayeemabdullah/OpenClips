@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { appCacheDir, join, videoDir } from "@tauri-apps/api/path";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
@@ -23,6 +23,7 @@ export default function App() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const scanId = useRef(0);
   const running = useRef<Running | null>(null);
+  const [dragging, setDragging] = useState(false);
 
   const startScan = useCallback(async (video: string) => {
     const id = ++scanId.current;
@@ -57,6 +58,8 @@ export default function App() {
     let gone = false;
     void getCurrentWebview()
       .onDragDropEvent((event) => {
+        if (event.payload.type === "enter" || event.payload.type === "over") return setDragging(true);
+        setDragging(false);
         if (event.payload.type !== "drop") return;
         const video = event.payload.paths.find((p) =>
           VIDEO_TYPES.includes(p.split(".").pop()?.toLowerCase() ?? ""),
@@ -102,16 +105,12 @@ export default function App() {
 
   return (
     <main className="shell">
-      <header className="brand">
-        <span className="brand-name">OPENCLIPS</span>
-        <span className="brand-pack">Free Fire</span>
-      </header>
-      {state.screen === "empty" && <Empty onChoose={chooseFile} />}
+      {state.screen === "empty" && <Empty onChoose={chooseFile} dragging={dragging} />}
       {state.screen === "scanning" && (
         <Scanning
           name={videoStem(state.video)}
           progress={state.progress}
-          found={state.moments.length}
+          moments={state.moments}
           onCancel={cancel}
         />
       )}

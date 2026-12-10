@@ -57,11 +57,12 @@ test("a finished scan lists moments and counts ticked ones on Export", async () 
   mockScan([prog(0.5), moment(680, "triple-kill"), moment(558, "kill")], 0);
   render(<App />);
   await chooseFile("/v/rookie-rumble-4.mp4");
-  expect(await screen.findByText("rookie-rumble-4 · 2 found")).toBeInTheDocument();
+  expect(await screen.findByText("2 moments found")).toBeInTheDocument();
+  expect(screen.getByText("rookie-rumble-4")).toBeInTheDocument();
   expect(screen.getByText("Triple kill")).toBeInTheDocument();
   expect(screen.getByText("11:20")).toBeInTheDocument();
   await userEvent.click(screen.getAllByRole("checkbox")[1]);
-  expect(screen.getByRole("button", { name: "Export 1 →" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Export 1 clip" })).toBeInTheDocument();
 });
 
 test("export cuts only the ticked moments into Movies/OpenClips/<video> and reveals them", async () => {
@@ -69,10 +70,10 @@ test("export cuts only the ticked moments into Movies/OpenClips/<video> and reve
   t.chosen = "/v/rookie-rumble-4.mp4";
   render(<App />);
   await userEvent.click(screen.getByRole("button", { name: "Choose file" }));
-  await screen.findByText("rookie-rumble-4 · 2 found");
+  await screen.findByText("2 moments found");
   await userEvent.click(screen.getAllByRole("checkbox")[0]);
   t.chosen = "/Users/me/Movies/OpenClips/rookie-rumble-4";
-  await userEvent.click(screen.getByRole("button", { name: "Export 1 →" }));
+  await userEvent.click(screen.getByRole("button", { name: "Export 1 clip" }));
   await vi.waitFor(() => expect(t.revealed).toBe("/Users/me/Movies/OpenClips/rookie-rumble-4/c0.mp4"));
   expect(t.cutArgs).toEqual({
     out: "/Users/me/Movies/OpenClips/rookie-rumble-4",

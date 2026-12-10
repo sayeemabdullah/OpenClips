@@ -38,4 +38,4 @@ def test_thumbnail_writes_a_small_jpeg(synthetic_video, tmp_path):
     out = tmp_path / "t.jpg"
     thumbnail(synthetic_video, 3.0, str(out))
     img = cv2.imread(str(out))
-    assert img is not None and img.shape[1] == 320
+    assert img is not None and img.shape[1] == 640

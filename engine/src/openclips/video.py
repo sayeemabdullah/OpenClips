@@ -82,7 +82,7 @@ def cut(src: str, start: float, end: float, out: str) -> None:
                    check=True)
 
 
-def thumbnail(src: str, t: float, out: str, width: int = 320) -> None:
+def thumbnail(src: str, t: float, out: str, width: int = 640) -> None:
     """One JPEG of the frame at `t`, `width` pixels wide."""
     subprocess.run([FFMPEG, "-v", "error", "-y", "-ss", f"{max(t, 0.0):.3f}", "-i", src,
                     "-frames:v", "1", "-vf", f"scale={width}:-2", "-q:v", "3", out], check=True)

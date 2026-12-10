@@ -12,3 +12,4 @@ app/src-tauri/target/
 app/src-tauri/binaries/
 engine/build/
 engine/dist/
+app/preview-data/

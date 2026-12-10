@@ -1,13 +1,16 @@
-export default function Empty({ onChoose }: { onChoose: () => void }) {
+import TitleBar from "../ui/TitleBar";
+
+export default function Empty({ onChoose, dragging }: { onChoose: () => void; dragging: boolean }) {
   return (
-    <section className="drop">
-      <div className="drop-frame">
+    <>
+      <TitleBar title="OpenClips" />
+      <section className={dragging ? "drop drop-active" : "drop"}>
         <p className="drop-title">Drop a Free Fire video here</p>
-        <p className="drop-sub">mp4 · mov · mkv — it never leaves your Mac</p>
+        <p className="drop-sub">MP4, MOV or MKV. Nothing is uploaded.</p>
         <button type="button" className="btn btn-primary" onClick={onChoose}>
           Choose file
         </button>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

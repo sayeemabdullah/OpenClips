@@ -1,8 +1,8 @@
 [package]
-name = "app"
+name = "openclips-app"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
+description = "OpenClips: turn long videos into short clips"
+authors = ["Sayeem Abdullah"]
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html

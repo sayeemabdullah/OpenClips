@@ -59,6 +59,27 @@ programs that drive the engine.
 How fast: on an Apple Silicon Mac a 12–14 minute 720p match takes about 1 to
 2.5 minutes (2.5 for a 20-player lobby with 17 eliminations to check).
 
+## The Mac app
+
+Drop a Free Fire video in the window (or **Choose file**), wait for the scan,
+watch each moment with ▶, untick the ones you don't want, then **Export**. Clips
+go to `~/Movies/OpenClips/<video name>/` by default, and Finder opens on them.
+
+Apple Silicon only for now. The app isn't signed by Apple yet, so the first time
+you open it, **right-click OpenClips → Open → Open**.
+
+Build it yourself (needs Node, Rust and the engine's `.venv` from above):
+
+```bash
+scripts/build-engine.sh                  # the engine as one program, put inside the app
+cd app && npm install
+npm run tauri build -- --target aarch64-apple-darwin
+# → app/src-tauri/target/aarch64-apple-darwin/release/bundle/macos/OpenClips.app
+#   (add CI=true and --bundles dmg for a .dmg)
+```
+
+App tests: `cd app && npm test`.
+
 ## Games are "packs"
 
 The engine (reading video, deciding clip lengths, ranking, exporting) knows

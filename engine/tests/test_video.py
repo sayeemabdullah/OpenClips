@@ -1,6 +1,7 @@
+import cv2
 import numpy as np
 
-from openclips.video import cut, frames, loudness, probe
+from openclips.video import cut, frames, loudness, probe, thumbnail
 
 
 def test_probe_reads_length_size_and_audio(synthetic_video, silent_video):
@@ -31,3 +32,10 @@ def test_cut_makes_a_clip_of_the_right_length(synthetic_video, tmp_path):
     out = tmp_path / "c.mp4"
     cut(synthetic_video, 2.0, 7.0, str(out))
     assert abs(probe(str(out)).duration - 5.0) < 0.2
+
+
+def test_thumbnail_writes_a_small_jpeg(synthetic_video, tmp_path):
+    out = tmp_path / "t.jpg"
+    thumbnail(synthetic_video, 3.0, str(out))
+    img = cv2.imread(str(out))
+    assert img is not None and img.shape[1] == 320

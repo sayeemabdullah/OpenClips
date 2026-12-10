@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from openclips.cli import main
 from openclips.events import Event
@@ -32,3 +33,28 @@ def test_no_moments_is_not_an_error(monkeypatch, silent_video, capsys):
     monkeypatch.setattr(FreeFirePack, "find_events", lambda self, p, progress=None: [])
     assert main(["scan", silent_video]) == 0
     assert "0 moments found." in capsys.readouterr().out
+
+
+def test_scan_writes_thumbnails(monkeypatch, synthetic_video, tmp_path, capsys):
+    monkeypatch.setattr(FreeFirePack, "find_events",
+                        lambda self, p, progress=None: [Event(5.0, "kill", 3)])
+    assert main(["scan", synthetic_video, "--json", "--thumbs", str(tmp_path / "th")]) == 0
+    (m,) = [json.loads(line) for line in capsys.readouterr().out.splitlines() if '"moment"' in line]
+    assert Path(m["thumb"]).is_absolute() and Path(m["thumb"]).exists()
+
+
+def test_cut_exports_only_the_given_clips_without_overwriting(synthetic_video, tmp_path, capsys):
+    out = tmp_path / "clips"
+    out.mkdir()
+    (out / "synthetic_00m01s_kill.mp4").write_text("keep me")
+    assert main(["cut", synthetic_video, "--out", str(out), "--json",
+                 "--clip", "1", "4", "kill", "--clip", "6", "9", "double-kill"]) == 0
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [line["file"] for line in lines if line["type"] == "clip"] == [
+        "synthetic_00m01s_kill-2.mp4", "synthetic_00m06s_double-kill.mp4"]
+    assert (out / "synthetic_00m01s_kill.mp4").read_text() == "keep me"
+    assert lines[-1] == {"type": "done", "count": 2}
+
+
+def test_cut_unreadable_file_exits_1(tmp_path):
+    assert main(["cut", "nope.mp4", "--out", str(tmp_path), "--clip", "1", "2", "kill"]) == 1

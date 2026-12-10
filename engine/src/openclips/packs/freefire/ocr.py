@@ -6,7 +6,6 @@ import cv2
 import numpy as np
 from rapidocr_onnxruntime import RapidOCR
 
-
 # Letters the model returns for digits in the HUD font.
 _LOOKALIKES = str.maketrans({"l": "1", "I": "1", "|": "1", "!": "1", "O": "0", "o": "0",
                              "S": "5", "s": "5", "B": "8", "Z": "2", "z": "2"})

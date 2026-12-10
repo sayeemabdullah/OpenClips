@@ -29,5 +29,20 @@ const screens: Record<string, ReactElement> = {
   none: <Moments name="OaHaOdCxDXw" video={video} moments={[]} exporting={null} onToggle={noop} onExport={noop} onReset={noop} />,
   error: <ErrorView message="This doesn't look like a Free Fire video." details="No Free Fire HUD found in this video." onReset={noop} />,
 };
-const s = new URLSearchParams(location.search).get("s") ?? "empty";
-createRoot(document.getElementById("root")!).render(<main className="shell">{screens[s]}</main>);
+const params = new URLSearchParams(location.search);
+const s = params.get("s") ?? "empty";
+const app = <main className="shell">{screens[s]}</main>;
+
+// ?frame=1 draws a Mac window around the app, for README screenshots.
+const dot = (c: string) => <span style={{ width: 12, height: 12, borderRadius: 6, background: c }} />;
+const framed = (
+  <div style={{ height: "100vh", display: "grid", placeItems: "center", background: "radial-gradient(120% 120% at 20% 0%, #3a2a12 0%, #17120c 45%, #0c0c0c 100%)" }}>
+    <div style={{ position: "relative", width: 1100, height: 720, borderRadius: 12, overflow: "hidden", boxShadow: "0 30px 80px #000c, 0 0 0 1px #ffffff1f" }}>
+      <div style={{ position: "absolute", top: 20, left: 20, display: "flex", gap: 8, zIndex: 2 }}>
+        {dot("#ff5f57")}{dot("#febc2e")}{dot("#28c840")}
+      </div>
+      {app}
+    </div>
+  </div>
+);
+createRoot(document.getElementById("root")!).render(params.get("frame") ? framed : app);

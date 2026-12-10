@@ -51,6 +51,7 @@ test("empty screen offers drop and choose", () => {
   render(<App />);
   expect(screen.getByText("Drop a Free Fire video here")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Choose file" })).toBeInTheDocument();
+  expect(screen.getByText("Alpha")).toBeInTheDocument();
 });
 
 test("a finished scan lists moments and counts ticked ones on Export", async () => {

@@ -80,6 +80,15 @@ def _scan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _version() -> str:
+    from importlib.metadata import PackageNotFoundError, version
+
+    try:
+        return version("openclips")
+    except PackageNotFoundError:
+        return "unknown"
+
+
 def _existing(folder: Path) -> set[str]:
     """Names already in `folder`, so new clips never overwrite them."""
     return {p.name for p in folder.iterdir()} if folder.is_dir() else set()
@@ -107,7 +116,9 @@ def _cut(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="openclips",
-                                     description="Turn long videos into highlight clips.")
+                                     description="Turn long videos into highlight clips. "
+                                                 "Alpha: early, expect rough edges.")
+    parser.add_argument("--version", action="version", version=f"openclips {_version()} (alpha)")
     sub = parser.add_subparsers(dest="command", required=True)
     scan = sub.add_parser("scan", help="find the highlight moments in a video")
     scan.add_argument("video")

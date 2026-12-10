@@ -24,3 +24,19 @@ def synthetic_video(tmp_path):
 @pytest.fixture
 def silent_video(tmp_path):
     return _make_video(tmp_path / "silent.mp4", audio=False)
+
+
+FRAMES = Path(__file__).parent / "fixtures" / "frames"
+
+
+@pytest.fixture
+def frame():
+    """Load a fixture frame as RGB."""
+    import cv2
+
+    def load(name: str):
+        img = cv2.imread(str(FRAMES / f"{name}.jpg"))
+        assert img is not None, name
+        return cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+    return load
